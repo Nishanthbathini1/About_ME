@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nishanth Bathini - Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Importing two fonts: Inter for body, Roboto Mono for headings -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            /* UPDATED: Background overlay is slightly lighter (95% opacity instead of 97%) */
+            background: linear-gradient(rgba(15, 23, 42, 0.95), rgba(15, 23, 42, 0.95)), url('https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1920&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            /* Creates a nice parallax effect */
+            color: #e2e8f0;
+        }
+
+        /* Applying the mono font to headings for a techy feel */
+        h1,
+        h2,
+        h3 {
+            font-family: 'Roboto Mono', monospace;
+        }
+
+        .gradient-text {
+            background: linear-gradient(to right, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Fade-in animation for sections */
+        .section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Nav link underline animation */
+        .nav-link {
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 50%;
+            background-color: #38bdf8;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .nav-link:hover {
+            color: #38bdf8;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+            left: 0;
+        }
+
+        /* Dark-themed Glassmorphism card style */
+        .glass-card {
+            background: rgba(30, 41, 59, 0.5);
+            /* Semi-transparent background */
+            backdrop-filter: blur(12px);
+            /* The "frosted glass" effect */
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        /* Glowing border effect on hover */
+        .glass-card:hover {
+            border-color: rgba(56, 189, 248, 0.5);
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.2);
+        }
+
+        /* Bouncing scroll indicator animation */
+        @keyframes bounce {
+
+            0%,
+            20%,
+            50%,
+            80%,
+            100% {
+                transform: translateY(0);
+            }
+
+            40% {
+                transform: translateY(-15px);
+            }
+
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+
+        .scroll-indicator {
+            animation: bounce 2s infinite;
+        }
+    </style>
+</head>
+
+<body class="antialiased">
+
+    <!-- Header -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-slate-900/80 backdrop-blur-sm border-b border-slate-800/50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="text-2xl font-bold">
+                    <a href="#" class="gradient-text">Hello, Welcome</a>
+                </div>
+                <nav class="hidden md:flex md:space-x-8">
+                    <a href="#about" class="nav-link text-slate-300">About</a>
+                    <a href="#experience" class="nav-link text-slate-300">Experience</a>
+                    <a href="#projects" class="nav-link text-slate-300">Projects</a>
+                    <a href="#contact" class="nav-link text-slate-300">Contact</a>
+                </nav>
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-slate-300 hover:text-white focus:outline-none">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h16m-7 6h7" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-900/90 backdrop-blur-sm">
+            <a href="#about" class="block py-2 px-4 text-sm text-slate-300 hover:bg-slate-800">About</a>
+            <a href="#experience" class="block py-2 px-4 text-sm text-slate-300 hover:bg-slate-800">Experience</a>
+            <a href="#projects" class="block py-2 px-4 text-sm text-slate-300 hover:bg-slate-800">Projects</a>
+            <a href="#contact" class="block py-2 px-4 text-sm text-slate-300 hover:bg-slate-800">Contact</a>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 sm:px-6 lg:px-8 pt-24">
+        <!-- Hero Section -->
+        <section id="hero" class="min-h-[calc(100vh-6rem)] flex flex-col justify-center items-start section">
+            <div class="max-w-3xl">
+                <h1 class="text-4xl md:text-6xl font-bold tracking-tight">
+                    <span class="gradient-text">Nishanth Bathini</span>
+                </h1>
+                <h2 class="mt-24 text-2xl md:text-4xl font-bold tracking-tight text-slate-200">
+                    I build smart web applications powered by machine learning and scalable code.
+                </h2>
+                <p class="mt-6 text-lg text-slate-400 text-justify">
+                    I'm a Full Stack and AI/ML Engineer specializing in building smart, scalable, and user-focused
+                    digital products. Currently, I’m focused on combining intelligent automation with modern web
+                    technologies to solve real-world problems.
+                </p>
+                <div class="mt-8 flex gap-4">
+                    <a href="#contact"
+                        class="bg-sky-500 hover:bg-sky-600 text-white font-medium py-3 px-6 rounded-lg transition-transform transform hover:scale-105">Get
+                        In Touch</a>
+                    <a href="https://drive.google.com/file/d/1pblUbWYqgNBLSCr4eYhIBJfXWD7QD6jd/view?usp=drive_link"
+                        target="_blank"
+                        class="border border-slate-600 hover:bg-slate-800 text-slate-300 font-medium py-3 px-6 rounded-lg transition-transform transform hover:scale-105">View
+                        Resume</a>
+                </div>
+            </div>
+            <!-- Animated Scroll Down Indicator -->
+            <div class="absolute bottom-10 left-1/2 -translate-x-1/2">
+                <a href="#about" class="scroll-indicator text-slate-500 hover:text-sky-400 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 5v14M19 12l-7 7-7-7" />
+                    </svg>
+                </a>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-24 section">
+            <h2 class="text-6xl font-bold tracking-tight gradient-text mb-8">About Me</h2>
+            <div class="max-w-4xl mx-auto">
+                <div class="text-slate-400 space-y-4 text-xl text-justify">
+                    <p>Hello! I'm Nishanth Bathini, and I enjoy merging artificial intelligence with modern web
+                        development to build products that are both powerful and intuitive.</p>
+                    <p>My interest in AI and software engineering began during my early college years while building
+                        predictive models and dynamic web dashboards. From training 3D U-Net models for medical imaging
+                        to developing algorithmic trading bots, I’ve always been driven by curiosity and a desire to
+                        create.</p>
+                    <p>With a strong foundation in algorithms, data pipelines, and modern frameworks, I thrive at the
+                        intersection of machine learning and web development—designing solutions that not only work but
+                        make a meaningful impact. From automating trading strategies with real-time ML predictions to
+                        building robust full-stack systems with the MERN stack, I’m constantly exploring, experimenting,
+                        and evolving. My goal? To engineer systems that are as elegant as they are effective.</p>
+                    <p class="font-bold text-slate-300">Here are a few technologies I've been working with recently:</p>
+                    <ul class="list-disc list-inside grid grid-cols-2 sm:grid-cols-3 gap-2 text-slate-300">
+                        <li>Python</li>
+                        <li>Java</li>
+                        <li>C / C++</li>
+                        <li>SQL</li>
+                        <li>Machine Learning</li>
+                        <li>Algorithms</li>
+                        <li>Full-Stack Dev</li>
+                        <li>Web Design</li>
+                        <li>JavaScript (ES6+)</li>
+                        <li>React</li>
+                        <li>Node.js</li>
+                        <li>TypeScript</li>
+                        <li>Next.js</li>
+                        <li>Tailwind CSS</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience" class="py-24 section">
+            <h2 class="text-4xl font-bold tracking-tight gradient-text mb-16">Where I've Worked</h2>
+            <div class="max-w-3xl mx-auto">
+                <div class="relative pl-8 border-l-2 border-slate-700">
+                    <!-- Experience Item 1 -->
+                    <div class="mb-12">
+                        <div
+                            class="absolute -left-4 top-1 w-8 h-8 bg-slate-800 rounded-full border-4 border-slate-900 flex items-center justify-center">
+                            <div class="w-3 h-3 bg-sky-400 rounded-full"></div>
+                        </div>
+                        <p class="text-sky-400 font-medium text-sm">PRESENT</p>
+                        <h3 class="text-2xl font-bold text-slate-200 mt-1">Campus Ambassador, Internshala Student Partner
+                            (ISP)</h3>
+                        <div class="mt-4 p-6 rounded-lg glass-card text-lg">
+                            <p class="text-slate-400 text-justify">Promoted Internshala's online training programs and
+                                internship platform across my college. This remote role helped me gain real-world
+                                experience in marketing, communication, and community building.</p>
+                            <ul class="mt-4 list-disc list-inside text-slate-400 space-y-2">
+                                <li>Encouraged students to upskill through professional development resources.</li>
+                                <li>Achieved engagement and referrals through peer networking and event promotion.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section with Alternating Layout -->
+        <section id="projects" class="py-24 section">
+            <h2 class="text-4xl font-bold tracking-tight gradient-text mb-16">Things I've Built</h2>
+            <div class="space-y-28">
+
+                <!-- Project 1 -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 items-center">
+                    <a href="#" class="block rounded-lg overflow-hidden glass-card"><img
+                            src="https://placehold.co/200x100/1e293b/38bdf8?text=Project+1"
+                            alt="Credit Card Fraud Detection" class="w-full h-full object-cover"></a>
+                    <div>
+                        <p class="text-sky-400 font-medium text-xs">Machine Learning</p>
+                        <h3 class="text-4xl font-bold text-slate-200 mt-2 hover:gradient-text transition-colors"><a
+                                href="#">Credit Card Fraud Detection</a></h3>
+                        <div class="mt-4 p-4 rounded-lg glass-card text-lg">
+                            <p class="text-slate-400 text-justify">To combat financial losses from fraud, I developed a
+                                machine learning model using AutoML and Streaming Random Patches. The result was a
+                                highly effective system that identifies fraudulent transactions in real-time with 99.2%
+                                accuracy.</p>
+                        </div>
+                        <div class="mt-4 flex flex-wrap gap-2">
+                            <span
+                                class="bg-sky-900/50 text-sky-300 text-xs font-medium px-2.5 py-1 rounded-full">Python</span>
+                            <span
+                                class="bg-sky-900/50 text-sky-300 text-xs font-medium px-2.5 py-1 rounded-full">scikit-learn</span>
+                            <span
+                                class="bg-sky-900/50 text-sky-300 text-xs font-medium px-2.5 py-1 rounded-full">AutoML</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 items-center">
+                    <div class="md:order-last">
+                        <p class="text-sky-400 font-medium text-xs md:text-right">FinTech</p>
+                        <h3
+                            class="text-4xl font-bold text-slate-200 mt-2 hover:gradient-text transition-colors md:text-right">
+                            <a href="#">Smart Algorithmic Trading System</a></h3>
+                        <div class="mt-4 p-4 rounded-lg glass-card text-lg">
+                            <p class="text-slate-400 text-justify">To overcome the limitations of manual trading, I
+                                built an automated bot using XGBoost that analyzes market data and sends buy/sell
+                                signals via a Telegram API. This system enables faster, data-driven decisions with up to
+                                90% precision.</p>
+                        </div>
+                        <div class="mt-4 flex flex-wrap gap-2 md:justify-end">
+                            <span
+                                class="bg-sky-900/50 text-sky-300 text-xs font-medium px-2.5 py-1 rounded-full">Python</span>
+                            <span
+                                class="bg-sky-900/50 text-sky-300 text-xs font-medium px-2.5 py-1 rounded-full">XGBoost</span>
+                            <span
+                                class="bg-sky-900/50 text-sky-300 text-xs font-medium px-2.5 py-1 rounded-full">Telegram
+                                API</span>
+                        </div>
+                    </div>
+                    <a href="#" class="block rounded-lg overflow-hidden glass-card"><img
+                            src="https://placehold.co/200x100/1e293b/818cf8?text=Project+2"
+                            alt="Smart Algorithmic Trading System" class="w-full h-full object-cover"></a>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 items-center">
+                    <a href="#" class="block rounded-lg overflow-hidden glass-card"><img
+                            src="https://placehold.co/200x100/1e293b/38bdf8?text=Project+3"
+                            alt="Blood Bank Management System" class="w-full h-full object-cover"></a>
+                    <div>
+                        <p class="text-sky-400 font-medium text-xs">Full-Stack Development</p>
+                        <h3 class="text-4xl font-bold text-slate-200 mt-2 hover:gradient-text transition-colors"><a
+                                href="#">Blood Bank Management System</a></h3>
+                        <div class="mt-4 p-4 rounded-lg glass-card text-lg">
+                            <p class="text-slate-400 text-justify">To address inefficient blood inventory management, I
+                                deployed a full-stack MERN application with role-based access. The platform provides
+                                real-time inventory tracking and streamlined donor registration, significantly improving
+                                supply chain efficiency.</p>
+                        </div>
+                        <div class="mt-4 flex flex-wrap gap-2">
+                            <span class="bg-sky-900/50 text-sky-300 text-xs font-medium px-2.5 py-1 rounded-full">MERN
+                                Stack</span>
+                            <span
+                                class="bg-sky-900/50 text-sky-300 text-xs font-medium px-2.5 py-1 rounded-full">React</span>
+                            <span
+                                class="bg-sky-900/50 text-sky-300 text-xs font-medium px-2.5 py-1 rounded-full">Node.js</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 items-center">
+                    <div class="md:order-last">
+                        <p class="text-sky-400 font-medium text-xs md:text-right">Bioinformatics</p>
+                        <h3
+                            class="text-4xl font-bold text-slate-200 mt-2 hover:gradient-text transition-colors md:text-right">
+                            <a href="#">AI-Powered Drug Discovery</a></h3>
+                        <div class="mt-4 p-4 rounded-lg glass-card text-lg">
+                            <p class="text-slate-400 text-justify">To accelerate the traditionally slow drug discovery
+                                process, I developed a deep learning system to predict drug-target interactions. The
+                                model achieved 85-90% accuracy, dramatically speeding up candidate screening and
+                                reducing research costs.</p>
+                        </div>
+                        <div class="mt-4 flex flex-wrap gap-2 md:justify-end">
+                            <span
+                                class="bg-sky-900/50 text-sky-300 text-xs font-medium px-2.5 py-1 rounded-full">Python</span>
+                            <span
+                                class="bg-sky-900/50 text-sky-300 text-xs font-medium px-2.5 py-1 rounded-full">ML</span>
+                            <span
+                                class="bg-sky-900/50 text-sky-300 text-xs font-medium px-2.5 py-1 rounded-full">AI</span>
+                        </div>
+                    </div>
+                    <a href="#" class="block rounded-lg overflow-hidden glass-card"><img
+                            src="https://placehold.co/200x100/1e293b/818cf8?text=Project+4"
+                            alt="AI-Powered Drug Discovery" class="w-full h-full object-cover"></a>
+                </div>
+
+                <!-- Project 5 -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 items-center">
+                    <a href="#" class="block rounded-lg overflow-hidden glass-card"><img
+                            src="https://placehold.co/200x100/1e293b/38bdf8?text=Project+5"
+                            alt="Optimized Route Navigation System" class="w-full h-full object-cover"></a>
+                    <div>
+                        <p class="text-sky-400 font-medium text-xs">Algorithms & Data Structures</p>
+                        <h3 class="text-4xl font-bold text-slate-200 mt-2 hover:gradient-text transition-colors"><a
+                                href="#">Optimized Route Navigation System</a></h3>
+                        <div class="mt-4 p-4 rounded-lg glass-card text-lg">
+                            <p class="text-slate-400 text-justify">To solve the challenge of finding the most efficient
+                                travel path, I built a route optimizer using Dijkstra's algorithm. By integrating
+                                real-time traffic data, the system provides adaptive route suggestions with 98.5%
+                                accuracy, enhancing navigation efficiency.</p>
+                        </div>
+                        <div class="mt-4 flex flex-wrap gap-2">
+                            <span
+                                class="bg-sky-900/50 text-sky-300 text-xs font-medium px-2.5 py-1 rounded-full">Python</span>
+                            <span
+                                class="bg-sky-900/50 text-sky-300 text-xs font-medium px-2.5 py-1 rounded-full">ML</span>
+                            <span
+                                class="bg-sky-900/50 text-sky-300 text-xs font-medium px-2.5 py-1 rounded-full">Dijkstra’s
+                                Algorithm</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 6 -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 items-center">
+                    <div class="md:order-last">
+                        <p class="text-sky-400 font-medium text-xs md:text-right">Frontend Development</p>
+                        <h3
+                            class="text-4xl font-bold text-slate-200 mt-2 hover:gradient-text transition-colors md:text-right">
+                            <a href="#">Netflix Clone</a></h3>
+                        <div class="mt-4 p-4 rounded-lg glass-card text-lg">
+                            <p class="text-slate-400 text-justify">To demonstrate modern frontend development skills, I
+                                built a responsive Netflix clone using Next.js and Tailwind CSS. The result is a
+                                pixel-perfect replica that showcases my ability to create dynamic, API-driven web
+                                applications with a focus on high-quality UI/UX.</p>
+                        </div>
+                        <div class="mt-4 flex flex-wrap gap-2 md:justify-end">
+                            <span
+                                class="bg-sky-900/50 text-sky-300 text-xs font-medium px-2.5 py-1 rounded-full">Next.js</span>
+                            <span
+                                class="bg-sky-900/50 text-sky-300 text-xs font-medium px-2.5 py-1 rounded-full">Tailwind
+                                CSS</span>
+                            <span
+                                class="bg-sky-900/50 text-sky-300 text-xs font-medium px-2.5 py-1 rounded-full">Firebase</span>
+                            <span class="bg-sky-900/50 text-sky-300 text-xs font-medium px-2.5 py-1 rounded-full">TMDB
+                                API</span>
+                        </div>
+                    </div>
+                    <a href="#" class="block rounded-lg overflow-hidden glass-card"><img
+                            src="https://placehold.co/200x100/1e293b/818cf8?text=Project+6" alt="Netflix Clone"
+                            class="w-full h-full object-cover"></a>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-24 text-center section">
+            <h2 class="text-4xl font-bold tracking-tight gradient-text">Get In Touch</h2>
+            <p class="mt-4 max-w-xl mx-auto text-lg text-slate-400 text-justify">
+                I'm currently open to new opportunities and collaborations. My inbox is always open, so whether you have
+                a question or just want to say hi, I'll get back to you!
+            </p>
+            <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=bathininishanth@gmail.com" target="_blank" ... class="bg-sky-500 hover:bg-sky-600 text-white font-medium py-4 px-8 rounded-lg transition-transform transform hover:scale-105 w-full sm:w-auto">Say Hello</a>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-8 text-center text-slate-500">
+        <div class="flex justify-center space-x-6 mb-4">
+            <a href="https://github.com/Nishanthbathini1" target="_blank"
+                class="hover:text-sky-400 transition-colors"><svg xmlns="http://www.w3.org/2000/svg" width="24"
+                    height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path
+                        d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22">
+                    </path>
+                </svg></a>
+            <a href="https://www.linkedin.com/in/nishanth-bathini" target="_blank"
+                class="hover:text-sky-400 transition-colors"><svg xmlns="http://www.w3.org/2000/svg" width="24"
+                    height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                    <rect x="2" y="9" width="4" height="12"></rect>
+                    <circle cx="4" cy="4" r="2"></circle>
+                </svg></a>
+            <a href="https://x.com/BathiniNishanth" target="_blank" class="hover:text-sky-400 transition-colors"><svg
+                    xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path
+                        d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z">
+                    </path>
+                </svg></a>
+            <a href="https://www.instagram.com/nishanthbathini/" target="_blank"
+                class="hover:text-pink-500 transition-colors"><svg xmlns="http://www.w3.org/2000/svg" width="24"
+                    height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" class="feather feather-instagram">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                    <line x1="17.5" y1="6.5" x2="17.5" y2="6.5"></line>
+                </svg></a>
+        </div>
+        <p>Designed & Built by Nishanth Bathini</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Mobile menu toggle
+            var mobileMenuButton = document.getElementById('mobile-menu-button');
+            var mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuButton.addEventListener('click', function () {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            var mobileNavLinks = document.querySelectorAll('#mobile-menu a');
+            mobileNavLinks.forEach(function (link) {
+                link.addEventListener('click', function () {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // Intersection Observer for section animations
+            var sections = document.querySelectorAll('.section');
+            var observer = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target); // Optional: stop observing after animation
+                    }
+                });
+            }, { threshold: 0.1 });
+            sections.forEach(function (section) {
+                observer.observe(section);
+            });
+
+            // About Me image hover effect (This is no longer needed as the image was removed)
+            /*
+            var aboutSection = document.getElementById('about');
+            var aboutImageContainer = document.getElementById('about-image-container');
+
+            aboutSection.addEventListener('mouseenter', function() {
+                aboutImageContainer.classList.remove('opacity-0');
+            });
+
+            aboutSection.addEventListener('mouseleave', function() {
+                aboutImageContainer.classList.add('opacity-0');
+            });
+            */
+        });
+    </script>
+</body>
+
+</html>
